@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface DashboardMetric {
   title: string;
@@ -40,10 +41,12 @@ interface TopProduct {
     MatIconModule, 
     MatChipsModule,
     MatProgressBarModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="dashboard-container">
+    <app-navigation>
+      <div class="dashboard-container">
       <!-- Header avec métriques principales -->
       <div class="dashboard-header">
         <div class="header-content">
@@ -243,11 +246,11 @@ interface TopProduct {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     .dashboard-container {
-      min-height: 100vh;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       padding: 24px;
     }

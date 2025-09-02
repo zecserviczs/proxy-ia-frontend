@@ -7,6 +7,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface PricingRule {
   id: number;
@@ -48,10 +49,12 @@ interface PricePoint {
     MatChipsModule,
     MatProgressBarModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="container">
+    <app-navigation>
+      <div class="container">
       <div class="page-header">
         <h1 class="page-title">💰 Gestion des Prix</h1>
         <p class="page-subtitle">Optimisation dynamique de vos tarifs</p>
@@ -234,7 +237,8 @@ interface PricePoint {
           </div>
         </mat-card-content>
       </mat-card>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     :host {

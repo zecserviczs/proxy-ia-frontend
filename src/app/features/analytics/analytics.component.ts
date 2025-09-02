@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface AnalyticsReport {
   id: number;
@@ -25,10 +26,12 @@ interface AnalyticsReport {
     MatButtonModule,
     MatIconModule,
     MatChipsModule,
-    HttpClientModule
+    HttpClientModule,
+    NavigationComponent
   ],
   template: `
-    <div class="analytics-container">
+    <app-navigation>
+      <div class="analytics-container">
       <!-- Header -->
       <div class="analytics-header">
         <h1 class="page-title">
@@ -115,11 +118,11 @@ interface AnalyticsReport {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     .analytics-container {
-      min-height: 100vh;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       padding: 24px;
     }

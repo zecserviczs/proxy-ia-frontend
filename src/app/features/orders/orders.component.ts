@@ -9,6 +9,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatBadgeModule } from '@angular/material/badge';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface Order {
   id: number;
@@ -42,10 +43,12 @@ interface OrderProduct {
     MatProgressBarModule,
     MatTableModule,
     MatBadgeModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="container">
+    <app-navigation>
+      <div class="container">
       <div class="page-header">
         <h1 class="page-title">📋 Commandes</h1>
         <p class="page-subtitle">Suivi de vos commandes clients</p>
@@ -195,7 +198,8 @@ interface OrderProduct {
           </mat-card>
         </ng-template>
       </div>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     :host {

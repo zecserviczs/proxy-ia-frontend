@@ -11,6 +11,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatDividerModule } from '@angular/material/divider';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface SettingCategory {
   id: string;
@@ -45,10 +46,12 @@ interface Setting {
     MatSlideToggleModule,
     MatDividerModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="container">
+    <app-navigation>
+      <div class="container">
       <div class="page-header">
         <h1 class="page-title">⚙️ Paramètres</h1>
         <p class="page-subtitle">Configuration de votre application</p>
@@ -233,7 +236,8 @@ interface Setting {
           </div>
         </mat-card-content>
       </mat-card>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     :host {

@@ -12,6 +12,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface Product {
   id: number;
@@ -42,10 +43,12 @@ interface Product {
     MatProgressBarModule,
     MatTabsModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    NavigationComponent
   ],
   template: `
-    <div class="products-container">
+    <app-navigation>
+      <div class="products-container">
       <!-- Header avec actions -->
       <div class="products-header">
         <div class="header-content">
@@ -301,11 +304,11 @@ interface Product {
           </mat-card>
         </ng-template>
       </div>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     .products-container {
-      min-height: 100vh;
       background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
       padding: 24px;
     }

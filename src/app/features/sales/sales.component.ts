@@ -8,6 +8,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface Sale {
   id: number;
@@ -39,10 +40,12 @@ interface SalesMetrics {
     MatProgressBarModule,
     MatTableModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="container">
+    <app-navigation>
+      <div class="container">
       <div class="page-header">
         <h1 class="page-title">💰 Ventes</h1>
         <p class="page-subtitle">Suivi de vos performances commerciales</p>
@@ -171,7 +174,8 @@ interface SalesMetrics {
           </ng-template>
         </mat-card-content>
       </mat-card>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     :host {

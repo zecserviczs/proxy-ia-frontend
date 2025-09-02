@@ -7,6 +7,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { NavigationComponent } from '../../shared/components/navigation/navigation.component';
 
 interface InventoryItem {
   id: number;
@@ -31,10 +32,12 @@ interface InventoryItem {
     MatChipsModule,
     MatProgressBarModule,
     HttpClientModule,
-    RouterModule
+    RouterModule,
+    NavigationComponent
   ],
   template: `
-    <div class="container">
+    <app-navigation>
+      <div class="container">
       <div class="page-header">
         <h1 class="page-title">📦 Inventaire</h1>
         <p class="page-subtitle">Gestion des stocks en temps réel</p>
@@ -144,7 +147,8 @@ interface InventoryItem {
           </ng-template>
         </mat-card-content>
       </mat-card>
-    </div>
+      </div>
+    </app-navigation>
   `,
   styles: [`
     :host {
